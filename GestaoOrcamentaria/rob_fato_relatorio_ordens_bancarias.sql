@@ -1,0 +1,27 @@
+CREATE TABLE public.rob_fato_relatorio_ordens_bancarias (
+	dia_lancamento text,
+	codigo_ug_executora text,
+	resultado_lei text,
+	programa_governo text,
+	funcao_governo text,
+	subfuncao_governo text,
+	grupo_despesa text,
+	codigo_acao_governo text,
+	ptres text,
+	codigo_fonte_recursos_detalhada text,
+	codigo_elemento_despesa text,
+	codigo_natureza_despesa_detalhada text,
+	ne_ccor text,
+	ob text,
+	codigo_favorecido_doc text,
+	doc_observacao text,
+	pagamentos_totais double precision,
+
+	foreign key (dia_lancamento) references public.rob_dim_calendario(dia_lancamento),
+	foreign key (codigo_ug_executora) references public.dim_unidade_gestora(codigo_ug_executora),
+	foreign key (codigo_acao_governo) references public.rob_dim_acao_governo(codigo_acao_governo),
+	foreign key (codigo_fonte_recursos_detalhada) references public.rob_dim_fonte_recursos_detalhada(codigo_fonte_recursos_detalhada),
+	foreign key (codigo_elemento_despesa) references public.rob_dim_elemento_despesa(codigo_elemento_despesa),
+	foreign key (codigo_natureza_despesa_detalhada) references public.rob_dim_natureza_despesa_detalhada(codigo_natureza_despesa_detalhada),
+	foreign key (codigo_favorecido_doc) references public.rob_dim_favorecido(codigo_favorecido_doc)
+);

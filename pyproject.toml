@@ -1,0 +1,38 @@
+[build-system]
+requires = ["flit_core >=3.2,<4"]
+build-backend = "flit_core.buildapi"
+
+[project]
+name = "GestaoOrcamentaria"
+version = "0.0.1"
+description = "O painel atua como um instrumento de transpar\u00eancia ativa, viabilizando o acompanhamento social da gest\u00e3o or\u00e7ament\u00e1ria e financeira do IFBA."
+authors = [
+  { name = "Erick" },
+]
+license = { file = "LICENSE" }
+readme = "README.md"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License"
+]
+dependencies = [
+    "mkdocs",
+    "pip",
+    "python-dotenv",
+    "ruff",
+]
+requires-python = "~=3.10.0"
+
+
+[tool.ruff]
+line-length = 99
+src = ["GestaoOrcamentaria"]
+include = ["pyproject.toml", "GestaoOrcamentaria/**/*.py"]
+
+[tool.ruff.lint]
+extend-select = ["I"]  # Add import sorting
+
+[tool.ruff.lint.isort]
+known-first-party = ["GestaoOrcamentaria"]
+force-sort-within-sections = true
+
